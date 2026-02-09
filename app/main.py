@@ -54,7 +54,7 @@ def main():
             print(f'{command}: command not found')
             continue
         else:
-        commands[command](*command_with_args[1:])
+            commands[command](*command_with_args[1:])
 
 if __name__ == "__main__":
     main()
