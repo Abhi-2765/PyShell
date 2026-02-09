@@ -11,10 +11,6 @@ def echo_command(*args):
     """Echo the arguments to stdout."""
     print(' '.join(args))
 
-def pwd_command():
-    """Print the current working directory."""
-    print(os.getcwd())
-
 def type_command(command):
     """Check if the command is a shell builtin or executable program."""
     if command in commands:
@@ -23,7 +19,18 @@ def type_command(command):
         print(f'{command} is {shutil.which(command)}')
     else:
         print(f'{command}: not found')
-    
+
+def pwd_command():
+    """Print the current working directory."""
+    print(os.getcwd())
+
+def cd_command(path):   
+    """Change current working directory"""
+    if os.path.exists(path):
+        os.chdir(path)
+    else:
+        print(f'{path}: No such file or directory')
+
 def run_executable(command, args):
     try:
         result = subprocess.run([command, *args])
@@ -36,6 +43,7 @@ commands = {
     "echo": echo_command,
     "type": type_command,
     "pwd": pwd_command,
+    "cd": cd_command,
 }
 
 def main():
