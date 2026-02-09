@@ -20,10 +20,9 @@ def type_command(command):
     else:
         print(f'{command}: not found')
     
-def run_executable(command):
+def run_executable(command, args):
     try:
-        result = subprocess.run([command, *command_with_args[1:]])
-        print(result.stdout)
+        result = subprocess.run([command, *args])
     except Exception as e:
         print(f'{command}: {e}')
         return 1
@@ -48,11 +47,10 @@ def main():
             
         command = command_with_args[0]
 
-        if shutils.where(command) is not None:
-            run_executable(command)
+        if shutil.which(command) is not None:
+            run_executable(command, command_with_args[1:])
         elif command not in commands:
             print(f'{command}: command not found')
-            continue
         else:
             commands[command](*command_with_args[1:])
 
