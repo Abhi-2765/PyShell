@@ -48,12 +48,12 @@ def main():
             
         command = command_with_args[0]
 
-        if command not in commands:
+        if shutils.where(command) is not None:
+            run_executable(command)
+        elif command not in commands:
             print(f'{command}: command not found')
             continue
-        elif shutils.where(command) is not None:
-            run_executable(command)
-            
+        else:
         commands[command](*command_with_args[1:])
 
 if __name__ == "__main__":
