@@ -1,6 +1,7 @@
 import sys
 import os
 import shutil
+import subprocess
 
 def exit_command(code=0):
     """Exit the shell with the given code."""
@@ -18,6 +19,14 @@ def type_command(command):
         print(f'{command} is {shutil.which(command)}')
     else:
         print(f'{command}: not found')
+    
+def run_executable(command):
+    try:
+        result = subprocess.run([command, *command_with_args[1:]])
+        print(result.stdout)
+    except Exception as e:
+        print(f'{command}: {e}')
+        return 1
 
 commands = {
     "exit": exit_command,
@@ -42,6 +51,8 @@ def main():
         if command not in commands:
             print(f'{command}: command not found')
             continue
+        elif shutils.where(command) is not None:
+            run_executable(command)
             
         commands[command](*command_with_args[1:])
 
