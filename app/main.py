@@ -11,6 +11,10 @@ def echo_command(*args):
     """Echo the arguments to stdout."""
     print(' '.join(args))
 
+def pwd_command():
+    """Print the current working directory."""
+    print(os.getcwd())
+
 def type_command(command):
     """Check if the command is a shell builtin or executable program."""
     if command in commands:
@@ -31,6 +35,7 @@ commands = {
     "exit": exit_command,
     "echo": echo_command,
     "type": type_command,
+    "pwd": pwd_command,
 }
 
 def main():
