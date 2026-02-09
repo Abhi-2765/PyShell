@@ -28,6 +28,8 @@ def cd_command(path):
     """Change current working directory"""
     if os.path.exists(path):
         os.chdir(path)
+    elif path == "~":
+        os.chdir(os.environ.get("HOME"))
     else:
         print(f'{path}: No such file or directory')
 
