@@ -2,6 +2,7 @@ import sys
 import os
 import shutil
 import subprocess
+import shlex
 
 def exit_command(code=0):
     """Exit the shell with the given code."""
@@ -55,8 +56,9 @@ def main():
         line = input()
         if not line:
             continue
-            
-        command_with_args = line.split()
+
+        command_with_args = shlex.split(line)
+
         if not command_with_args:
             continue
             
