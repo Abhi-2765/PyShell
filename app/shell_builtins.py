@@ -23,7 +23,8 @@ def type_command(command, redirect_file=None):
     elif shutil.which(command) is not None:
         response = f"{command} is {shutil.which(command)}"
     else:
-        response = f"{command}: not found"
+        error_message = f"{command}: not found\n"
+        _write_or_print(error_message, error_redirect_file)
 
     _write_or_print(response, redirect_file)
 
@@ -33,7 +34,7 @@ def pwd_command(redirect_file=None):
     """
     _write_or_print(os.getcwd(), redirect_file)
 
-def cd_command(path, redirect_file=None):
+def cd_command(path, redirect_file=None, error_redirect_file=None):
     """
     Changes the current directory.
     """
@@ -42,20 +43,8 @@ def cd_command(path, redirect_file=None):
     elif os.path.exists(path):
         os.chdir(path)
     else:
-        print(f"{path}: No such file or directory")
-
-def cat_command(*args, redirect_file=None):
-    output = ""
-
-    for i, file_name in enumerate(args):
-        if os.path.exists(file_name):
-            with open(file_name, "r") as f:
-                output += f.read()
-        else:
-            print(f"cat: {file_name}: No such file or directory")
-    
-    _write_or_print(output, redirect_file)
-
+        error_message = f"{path}: No such file or directory\n"
+        _write_or_print(error_message, error_redirect_file)
 
 def _write_or_print(text, redirect_file):
     """

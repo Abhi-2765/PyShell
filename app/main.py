@@ -26,16 +26,16 @@ def main():
         sys.stdout.write("$ ")
         line = input()
 
-        command, args, redirect_file = parse_command(line)
+        command, args, redirect_file, error_redirect_file = parse_command(line)
 
         if not command:
             continue
 
         if command in commands:
-            commands[command](*args, redirect_file=redirect_file)
+            commands[command](*args, redirect_file=redirect_file, error_redirect_file=error_redirect_file)
         elif shutil.which(command) is not None:
             try:
-                run_executable(command, args, redirect_file=redirect_file)
+                run_executable(command, args, redirect_file=redirect_file, error_redirect_file=error_redirect_file)
             except Exception as e:
                 print(f"{command}: {e}")
         else:

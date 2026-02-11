@@ -2,6 +2,12 @@
 
 import shlex
 
+def parse_redirection(line: str, symbol: str):
+    parts = line.split(symbol, 1)
+    line = parts[0].strip()
+    redirect_file = parts[1].strip()
+    return line, redirect_file
+
 def parse_command(line: str):
     """
     Returns:
@@ -15,15 +21,14 @@ def parse_command(line: str):
         return None, None, None
 
     redirect_file = None
+    error_redirect_file = None
 
     if "1>" in line:
-        parts = line.split("1>", 1)
-        line = parts[0].strip()
-        redirect_file = parts[1].strip()
+        line, redirect_file = parse_redirection(line, "1>")
+    elif "2>" in line:
+        line, error_redirect_file = parse_redirection(line, "2>")
     elif ">" in line:
-        parts = line.split(">", 1)
-        line = parts[0].strip()
-        redirect_file = parts[1].strip()
+        line, redirect_file = parse_redirection(line, ">")
 
     tokens = shlex.split(line)
 
@@ -33,4 +38,4 @@ def parse_command(line: str):
     command = tokens[0]
     args = tokens[1:]
 
-    return command, args, redirect_file
+    return command, args, redirect_file, error_redirect_file
