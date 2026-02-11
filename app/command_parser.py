@@ -14,11 +14,12 @@ def parse_command(line: str):
         command (str)
         args (list[str])
         redirect_file (str or None)
+        error_redirect_file (str or None)
     """
 
     line = line.strip()
     if not line:
-        return None, None, None
+        return None, None, None, None
 
     redirect_file = None
     error_redirect_file = None
@@ -34,6 +35,13 @@ def parse_command(line: str):
 
     if not tokens:
         return None, None, None
+
+    if redirect_file:
+        with open(redirect_file, "w") as f:
+            pass
+    if error_redirect_file:
+        with open(error_redirect_file, "w") as f:
+            pass
 
     command = tokens[0]
     args = tokens[1:]
