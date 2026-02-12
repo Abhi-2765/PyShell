@@ -1,6 +1,7 @@
-# parser.py
+# command_parser.py
 
 import shlex
+from .commands import Command
 
 def parse_redirection(line: str, symbol: str):
     parts = line.split(symbol, 1)
@@ -19,31 +20,47 @@ def parse_command(line: str):
 
     line = line.strip()
     if not line:
-        return None, None, None, None
+        return None
 
-    redirect_file = None
-    error_redirect_file = None
+    stdout_file = None
+    stdout_mode = "w"
+    stderr_file = None
+    stderr_mode = "w"
 
-    if "1>" in line:
-        line, redirect_file = parse_redirection(line, "1>")
+    if "2>>" in line:
+        line, stderr_file = parse_redirection(line, "2>>")
+        stderr_mode = "a" 
     elif "2>" in line:
-        line, error_redirect_file = parse_redirection(line, "2>")
+        line, stderr_file = parse_redirection(line, "2>")
+
+    if "1>>" in line:
+        line, stdout_file = parse_redirection(line, "1>>")
+        stdout_mode = "a"
+    elif ">>" in line:
+        line, stdout_file = parse_redirection(line, ">>")
+        stdout_mode = "a"
+    elif "1>" in line:
+        line, stdout_file = parse_redirection(line, "1>")
     elif ">" in line:
-        line, redirect_file = parse_redirection(line, ">")
+        line, stdout_file = parse_redirection(line, ">")
 
     tokens = shlex.split(line)
 
     if not tokens:
-        return None, None, None
+        return None
 
-    if redirect_file:
-        with open(redirect_file, "w") as f:
+    if stdout_file:
+        with open(stdout_file, stdout_mode) as f:
             pass
-    if error_redirect_file:
-        with open(error_redirect_file, "w") as f:
+    if stderr_file:
+        with open(stderr_file, stderr_mode) as f:
             pass
 
-    command = tokens[0]
-    args = tokens[1:]
-
-    return command, args, redirect_file, error_redirect_file
+    return Command(
+        name=tokens[0],
+        args=tokens[1:],
+        stdout_file=stdout_file,
+        stdout_mode=stdout_mode,
+        stderr_file=stderr_file,
+        stderr_mode=stderr_mode,
+    )

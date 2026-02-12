@@ -26,20 +26,20 @@ def main():
         sys.stdout.write("$ ")
         line = input()
 
-        command, args, redirect_file, error_redirect_file = parse_command(line)
+        command = parse_command(line)
 
         if not command:
             continue
 
-        if command in commands:
-            commands[command](*args, redirect_file=redirect_file, error_redirect_file=error_redirect_file)
-        elif shutil.which(command) is not None:
+        if command.name in commands:
+            commands[command.name](command)
+        elif shutil.which(command.name) is not None:
             try:
-                run_executable(command, args, redirect_file=redirect_file, error_redirect_file=error_redirect_file)
+                run_executable(command)
             except Exception as e:
-                print(f"{command}: {e}")
+                print(f"{command.name}: {e}")
         else:
-            print(f"{command}: command not found")
+            print(f"{command.name}: command not found")
 
 if __name__ == "__main__":
     main()

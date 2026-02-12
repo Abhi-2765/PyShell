@@ -1,13 +1,16 @@
 # utils.py
 
-def _write_or_print(text, redirect_file):
-    """
-    Writes the text to a file if redirect_file is provided, otherwise prints it to the console.
-    """
-    if redirect_file:
-        with open(redirect_file, "w") as f:
+def _write_out(text, cmd):
+    if cmd.stdout_file:
+        with open(cmd.stdout_file, cmd.stdout_mode) as f:
             f.write(text)
     else:
-        if text[-1] != "\n":
-            text += "\n"
+        print(text, end="")
+
+
+def _write_err(text, cmd):
+    if cmd.stderr_file:
+        with open(cmd.stderr_file, cmd.stderr_mode) as f:
+            f.write(text)
+    else:
         print(text, end="")
