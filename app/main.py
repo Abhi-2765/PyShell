@@ -2,7 +2,9 @@
 
 import sys
 import shutil
+import readline
 
+from .commands import completer
 from .command_parser import parse_command
 from .executor import run_executable
 from .shell_builtins import (
@@ -20,6 +22,9 @@ commands = {
     "pwd": pwd_command,
     "cd": cd_command,
 }
+
+readline.set_completer(completer)
+readline.parse_and_bind("tab: complete")
 
 def main():
     while True:
