@@ -4,7 +4,7 @@ import sys
 import shutil
 import readline
 
-from .commands import completer
+from .auto_complete import completer
 from .command_parser import parse_command
 from .executor import run_executable
 from .shell_builtins import (
